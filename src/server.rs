@@ -106,9 +106,9 @@ impl Server {
             let task_type = numbers.first().unwrap().parse::<u8>()?;
             let seed = numbers.last().unwrap().parse::<u64>()?;
             //println!("{}",task_type);
-            println!("thread: {:?} start task type {:?}", std::thread::current().id(), task_type);
+            //println!("thread: {:?} start task type {:?}", std::thread::current().id(), task_type);
             let result = Task::execute_async(task_type, seed).await;
-            println!("thread: {:?} finish task type {:?}", std::thread::current().id(), task_type);
+            //println!("thread: {:?} finish task type {:?}", std::thread::current().id(), task_type);
             Ok::<u8, Box<dyn std::error::Error>>(result)
         };
         match try_parse.await {
